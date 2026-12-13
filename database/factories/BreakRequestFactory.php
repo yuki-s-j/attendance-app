@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Application;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Carbon\Carbon;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\BreakRequest>
@@ -22,12 +23,12 @@ class BreakRequestFactory extends Factory
             'new_break_in' => function (array $attributes) {
                 $application = Application::findOrFail($attributes['application_id']);
 
-                return $application->attendanceRecord->date . ' 12:30:00';
+                return Carbon::parse($application->attendanceRecord->date, 'Asia/Tokyo')->setTime(12, 30)->utc();
             },
             'new_break_out' => function (array $attributes) {
                 $application = Application::findOrFail($attributes['application_id']);
 
-                return $application->attendanceRecord->date . ' 13:30:00';
+                return Carbon::parse($application->attendanceRecord->date, 'Asia/Tokyo')->setTime(13, 30)->utc();
             },
         ];
     }

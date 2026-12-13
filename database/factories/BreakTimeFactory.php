@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\AttendanceRecord;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -22,12 +23,13 @@ class BreakTimeFactory extends Factory
             'break_in' => function (array $attributes) {
                 $attendanceRecord = AttendanceRecord::findOrFail($attributes['attendance_record_id']);
 
-                return $attendanceRecord->date . ' 12:00:00';
+                return Carbon::parse($attendanceRecord->date, 'Asia/Tokyo')->setTime(12, 0)->utc();
             },
+
             'break_out' => function (array $attributes) {
                 $attendanceRecord = AttendanceRecord::findOrFail($attributes['attendance_record_id']);
 
-                return $attendanceRecord->date . ' 13:00:00';
+                return Carbon::parse($attendanceRecord->date, 'Asia/Tokyo')->setTime(13, 0)->utc();
             },
         ];
     }

@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,10 +18,11 @@ class AttendanceRecordFactory extends Factory
      */
     public function definition(): array
     {
-        $date = fake()->dateTimeBetween('-1 month', '-1 day')->format('Y-m-d');
+        $date = fake()->dateTimeBetween('-1 month', '-1 day', 'Asia/Tokyo')->format('Y-m-d');
 
-        $clockIn = $date . ' 09:00:00';
-        $clockOut = $date . ' 18:00:00';
+        $clockIn = Carbon::parse($date, 'Asia/Tokyo')->setTime(9, 0)->utc();
+
+        $clockOut = Carbon::parse($date, 'Asia/Tokyo')->setTime(18, 0)->utc();
 
         return [
             'user_id' => User::factory(),
